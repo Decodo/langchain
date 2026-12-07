@@ -105,7 +105,7 @@ tool = DecodoWebSearchTool()
 results = tool.invoke({"query": "coffee shops", "geo": "United States", "page": 1})
 ```
 
-Returns a JSON string; the results are under `organic`, alongside
+Returns a JSON string; the results are under `search_results` or `organic`, alongside
 `top_stories`, `people_also_ask` and `related_searches` when the search has them.
 
 ### `DecodoMapTool`

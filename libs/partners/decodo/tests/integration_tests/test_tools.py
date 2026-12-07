@@ -163,12 +163,13 @@ class TestDecodoLoaderIntegration:
 
 @pytest.mark.skipif(AUTH_MODE == "basic", reason="search, map and crawl need an API key")
 class TestDataApiToolsIntegration:
-    def test_web_search_returns_organic_results(self) -> None:
+    def test_web_search_returns_results(self) -> None:
         from langchain_decodo import DecodoWebSearchTool
 
         result = json.loads(DecodoWebSearchTool().invoke({"query": "Python programming language"}))
-        assert len(result["organic"]) > 0
-        assert "link" in result["organic"][0]
+        results = result.get("search_results") or result.get("organic", [])
+        assert len(results) > 0
+        assert "link" in results[0]
 
     def test_map_lists_links(self) -> None:
         from langchain_decodo import DecodoMapTool
