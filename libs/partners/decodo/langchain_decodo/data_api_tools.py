@@ -266,7 +266,7 @@ class DecodoWebSearchTool(_DecodoDataApiTool):
     name: str = "decodo_web_search"
     description: str = (
         "Search the web and retrieve ranked results with title, link and description. "
-        "Returns a JSON object whose 'organic' list holds the results. "
+        "Returns a JSON object whose 'search_results' or 'organic' list holds the results. "
         "To read a result, scrape its link with decodo_scrape_url."
     )
     args_schema: type[BaseModel] = _WebSearchInput
