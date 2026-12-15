@@ -106,7 +106,7 @@ results = tool.invoke({"query": "coffee shops", "geo": "United States", "page": 
 ```
 
 Returns a JSON string; the results are under `search_results` or `organic`, alongside
-`top_stories`, `people_also_ask` and `related_searches` when the search has them.
+`people_also_ask` and `related_searches`. `top_stories` and `answer_box` come only with `organic`.
 
 ### `DecodoMapTool`
 
